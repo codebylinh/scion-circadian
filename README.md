@@ -29,7 +29,10 @@ To use the Shiny app:
 SCION::launchApp()
 ```
 
-Click "Load example data" in the sidebar to try it with a real dataset before uploading your own.
+Click "Load example data" in the sidebar to try it with a real dataset before uploading your own:
+a wild-type Arabidopsis circadian time course (12 time points x 4 replicates), with 300 rhythmic
+RNA targets and either TF protein abundance or TF phosphosites as regulators
+(see `inst/extdata/arabidopsis/README.md`).
 The app walks through three steps: run a network, threshold it (by FDR or a flat weight cutoff),
 and visualize it. See the Help tab in the app for details on each option.
 
@@ -57,6 +60,11 @@ regulator names, or [SCION.pdf](SCION.pdf) for a complete reference manual of ev
 - Its accompanying vignette, [`legacy/SCION_v3.2_vignette.html`](legacy/SCION_v3.2_vignette.html), is kept for reference but describes SC-ION version 3.2 and is now historical -- it predates the current package structure, the Shiny app's Help tab, and the permutation/FDR workflow. For version 5+, the Help tab in the app is the up-to-date reference; to replicate the tutorial's own results, leave all parameters added after 3.2 at their defaults. One parameter is no longer applied automatically at all: a run always returns the full, unthresholded network now, so the tutorial's edge-weight cutoff (0.33) must be entered manually afterward, on the Network Diagnostics tab's "Threshold network" box.
 
 # Version History
+
+# Unreleased
+
+- The bundled example data is now a wild-type Arabidopsis circadian time course (300 rhythmic targets, 611 TF regulators, 178 TF phosphosites, 48 samples), replacing the jasmonic acid dataset. `data-raw/make_example_data.R` rebuilds it from the full inputs.
+- Multi-core runs (`num.cores > 2`) now work on Windows: SCION uses a PSOCK cluster there instead of FORK, which Windows does not support.
 
 # Version 5.0 - August 24, 2026
 

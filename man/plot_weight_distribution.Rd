@@ -9,7 +9,8 @@ plot_weight_distribution(
   bins = 100,
   cutoff = NULL,
   title = NULL,
-  label_line = FALSE
+  label_line = FALSE,
+  top_fraction = 0.1
 )
 }
 \arguments{
@@ -32,6 +33,10 @@ exported plot has no other title to identify it by.}
 as plotly hover text only (via \code{\link[plotly:ggplotly]{plotly::ggplotly()}}) -- appropriate for
 the interactive app. If \code{TRUE}, also draws the value as permanent on-plot
 text, for contexts with no hover available (the static PDF export).}
+
+\item{top_fraction}{when no \code{cutoff} is given, the bars are coloured to
+highlight the strongest \code{top_fraction} of edges (default 10\%). With a
+\code{cutoff}, they are coloured kept vs. removed instead.}
 }
 \value{
 a \code{ggplot2} object.

@@ -4,7 +4,13 @@
 \alias{plot_outdegree_distribution}
 \title{Plot the distribution of regulator out-degrees in a network}
 \usage{
-plot_outdegree_distribution(network, bins = 30, title = NULL)
+plot_outdegree_distribution(
+  network,
+  bins = 30,
+  title = NULL,
+  top_fraction = 0.1,
+  n_named = 5
+)
 }
 \arguments{
 \item{network}{an edge table with a \code{Regulator} column.}
@@ -12,6 +18,11 @@ plot_outdegree_distribution(network, bins = 30, title = NULL)
 \item{bins}{number of histogram bins.}
 
 \item{title}{optional plot title -- see \code{\link[=plot_weight_distribution]{plot_weight_distribution()}}'s \code{title} argument.}
+
+\item{top_fraction}{regulators in this top fraction by out-degree (default
+10\%) are coloured as hubs.}
+
+\item{n_named}{how many of the top hubs to name in the subtitle.}
 }
 \value{
 a \code{ggplot2} object.

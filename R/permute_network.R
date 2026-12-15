@@ -50,7 +50,7 @@ shuffle_matrix <- function(mat, dim = c("col", "row")) {
 #'   matches the validated lab scheme.
 #' @param base_seed permutation `i` uses seed `base_seed + i`. Default 0
 #'   reproduces the lab scheme (`set.seed(i)`).
-#' @param num.cores when `> 2`, the requested indices run across a FORK cluster
+#' @param num.cores when `> 2`, the requested indices run across a worker cluster (FORK, or PSOCK on Windows)
 #'   (one permutation per worker at a time); each permutation's own
 #'   [infer_network()] call is then forced to `num.cores = 1` internally to
 #'   avoid nesting parallelism. When `num.cores <= 2`, indices run serially (in
@@ -114,7 +114,7 @@ permute_network <- function(target, reg, cluster_assignment = NULL, n_permutatio
   }
 
   results <- if (outer_parallel) {
-    clst <- parallel::makeCluster(num.cores - 1, type = "FORK")
+    clst <- make_scion_cluster(num.cores - 1)
     on.exit(parallel::stopCluster(clst), add = TRUE)
 
     # one parLapply() call per worker-sized batch, not one call for everything --

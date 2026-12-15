@@ -43,7 +43,7 @@ matches the validated lab scheme.}
 \item{base_seed}{permutation \code{i} uses seed \code{base_seed + i}. Default 0
 reproduces the lab scheme (\code{set.seed(i)}).}
 
-\item{num.cores}{when \verb{> 2}, the requested indices run across a FORK cluster
+\item{num.cores}{when \verb{> 2}, the requested indices run across a worker cluster (FORK, or PSOCK on Windows)
 (one permutation per worker at a time); each permutation's own
 \code{\link[=infer_network]{infer_network()}} call is then forced to \code{num.cores = 1} internally to
 avoid nesting parallelism. When \code{num.cores <= 2}, indices run serially (in

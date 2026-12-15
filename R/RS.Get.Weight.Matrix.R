@@ -19,7 +19,7 @@
 #'   permutation seeding scheme in [permute_network()] to be reproducible.
 #' @param trace if `TRUE`, emit a progress message per target gene.
 #' @param normalize if `TRUE`, rescale the weight matrix to `[0, 1]`.
-#' @param num.cores number of cores to use: a `num.cores - 1` FORK cluster is
+#' @param num.cores number of cores to use: a `num.cores - 1` worker cluster (FORK, or PSOCK on Windows) is
 #'   used to parallelize across target genes (disabled when `num.cores <= 2`).
 #' @param ... additional arguments passed to `randomForest::randomForest()`.
 #' @return a numeric matrix of edge weights (targets x regulators), or `NULL` if
@@ -80,7 +80,7 @@ RS.Get.Weight.Matrix <- function(target.matrix, input.matrix, K = "sqrt", nb.tre
 
   # parallelize if at least 3 cores, otherwise, don't
   if (num.cores > 2) {
-    clst <- parallel::makeCluster(num.cores - 1, type = "FORK", outfile = "log.txt")
+    clst <- make_scion_cluster(num.cores - 1, outfile = "log.txt")
     doParallel::registerDoParallel(clst)
     imList <- parallel::parLapply(cl = clst, X = target.names, function(x) {
       rsgwm2_randomforest(x, num.targets, target.names, input.matrix, target.matrix, trace,
@@ -137,4 +137,13 @@ rsgwm2_randomforest <- function(target.gene.name, num.targets, target.names, inp
   rf <- randomForest::randomForest(x = x, y = y, mtry = mtry, ntree = nb.trees,
                                     keep.forest = FALSE, importance = TRUE, ...)
   randomForest::importance(rf)[, importance.measure]
+}
+
+# FORK clusters (shared memory, fastest) where the OS supports them; PSOCK on
+# Windows, which has no fork() -- there parLapply() serializes each worker
+# function's closure (data included) and SCION/randomForest load on the workers.
+#' @keywords internal
+make_scion_cluster <- function(n, ...) {
+  type <- if (.Platform$OS.type == "windows") "PSOCK" else "FORK"
+  parallel::makeCluster(n, type = type, ...)
 }

@@ -39,7 +39,7 @@ permutation seeding scheme in \code{\link[=permute_network]{permute_network()}} 
 
 \item{normalize}{if \code{TRUE}, rescale the weight matrix to \verb{[0, 1]}.}
 
-\item{num.cores}{number of cores to use: a \code{num.cores - 1} FORK cluster is
+\item{num.cores}{number of cores to use: a \code{num.cores - 1} worker cluster (FORK, or PSOCK on Windows) is
 used to parallelize across target genes (disabled when \code{num.cores <= 2}).}
 
 \item{...}{additional arguments passed to \code{randomForest::randomForest()}.}

@@ -165,11 +165,11 @@ runSidebarServer <- function(id = "run", parent_session) {
 
     # "Load example data" only pre-fills parameters -- it does NOT run
     # anything. The user reviews/adjusts them, then clicks "Run network"
-    # themselves, same as with their own uploaded files. Mirrors the settings
-    # documented in the README/tutorial for this dataset: temporal (DTW)
-    # clustering with the bundled clustering matrix. The tutorial's edge
-    # cutoff (0.33) is applied afterward, on the Network Diagnostics tab --
-    # the app always runs the full, unthresholded network (see below).
+    # themselves, same as with their own uploaded files. Uses temporal (DTW)
+    # clustering with the bundled clustering matrix, which suits this
+    # time-course dataset (see inst/extdata/arabidopsis/README.md). Any edge
+    # cutoff is applied afterward, on the Network Diagnostics tab -- the app
+    # always runs the full, unthresholded network (see below).
     shiny::observeEvent(input$load_example, {
       using_example_data(TRUE)
       shiny::updateCheckboxInput(session, "gene_list_header", value = TRUE)

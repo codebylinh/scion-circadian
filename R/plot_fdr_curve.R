@@ -82,6 +82,8 @@ plot_fdr_curve <- function(fdr_result, type = c("curve", "fdr_hist", "weight_com
   ggplot2::ggplot(df, ggplot2::aes(x = weight, fill = source)) +
     ggplot2::geom_histogram(ggplot2::aes(y = ggplot2::after_stat(density)), alpha = 0.5, bins = 100,
                              position = "identity") +
+    ggplot2::scale_fill_manual(values = c("Real network" = scion_colors$highlight,
+                                          "Permutation" = scion_colors$second)) +
     ggplot2::labs(x = "Edge weight", y = "Density", fill = NULL, title = title) +
-    ggplot2::theme_minimal()
+    scion_plot_theme()
 }

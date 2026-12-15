@@ -3,3 +3,5 @@
 ^legacy$
 ^SCION\.pdf$
 ^\.github$
+^data-raw$
+^output$
