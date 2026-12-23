@@ -142,8 +142,40 @@ Rscript utilities/run_circadian_example.R phospho 0.3 0.33
    join the same cluster. The package default is 0.5. With only 12 time points, 0.5 gives many small
    clusters, and clusters with fewer than 3 TFs get no links at all.
 3. **`0.33` is the minimum edge weight.** SC-ION scores every link from 0 to 1, and links below 0.33 are
-   removed as weak. This is the default in the
-   [SC-ION v3.2 tutorial](legacy/SCION_v3.2_vignette.html). It is not a statistical threshold.
+   removed as weak. See the next section for why.
+
+#### Why 0.33?
+
+**Where it comes from.** 0.33 is the default in the [SC-ION v3.2 tutorial](legacy/SCION_v3.2_vignette.html).
+The published version of the tutorial uses it for both the protein and the phosphosite network
+([Clark et al. 2023](https://doi.org/10.1007/978-1-0716-3354-0_15), Figure 3). The authors do not explain
+the exact number, so treat it as a convention, not a statistical threshold.
+
+**Why a cut-off is needed.** Without one, SC-ION links nearly every TF to every gene in its cluster. In the
+protein network, 157 TFs tie at 86 targets, so the ranking only shows cluster size, not which TFs matter.
+
+**Why 0.33 suits these data.** We compared it with no cut-off, a looser one and a stricter one:
+
+| Cut-off | Protein: edges | Protein: TFs | Protein: targets | Phospho: edges | Phospho: targets | Clock TFs in top 10% |
+|---|---|---|---|---|---|---|
+| none | 43,579 | 606 | 291 | 8,099 | 280 | 0 of 8 |
+| 0.2 | 16,692 | 564 | 291 | 4,340 | 278 | 6 of 8 |
+| **0.33** | **6,318** | **402** | **290** | **2,183** | **276** | **6 of 8** |
+| 0.5 | 2,180 | 226 | 289 | 753 | 263 | 5 of 8 |
+
+Self-links and duplicates are already removed here, so the "none" row is smaller than "All edges" in step 2b.
+
+- **It removes weak links.** Weights peak at about 0.1 to 0.15, and 86% of protein links and 73% of phosphosite links are below 0.33.
+- **It loses almost no targets:** 1 in the protein network and 4 in the phosphosite network.
+- **A looser cut-off adds little.** 0.2 keeps 2.6 times more protein edges but no extra clock TFs in the top 10%.
+- **A stricter cut-off removes too much.** 0.5 drops 44% of the TFs in the protein network.
+- **The main result does not depend on the exact value.** It holds from 0.2 to 0.5, but not with no cut-off or a
+  very low one. Step 3c lets you check the range from 0.2 to 0.5.
+
+For a cut-off calculated from the data, SC-ION version 5 also offers permutation-based FDR thresholding. We
+did not use it here.
+
+#### Other details
 
 The script also removes links from a TF to itself, and keeps only the stronger link when a pair appears
 twice. The random seed is fixed, so repeated runs give the same result.
